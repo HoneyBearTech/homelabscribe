@@ -10,6 +10,9 @@ All notable changes to this project are documented here. The format follows
 - Dependency updates are proposed by Renovate (`renovate.json`) instead of Dependabot. It regenerates the hash-pinned lockfiles in `requirements/` with the uv command in each file's header, and also covers the images in `.gitlab-ci.yml`, which used to be bumped by hand.
 - Renovate now merges its own update pull requests (majors included, squash) once every required check passes, after a three-day wait for new versions; security fixes and image rebuilds skip the wait. Nothing is excluded.
 - The overview names each service that is not running and its host, instead of only counting them.
+- A service page labels its status "Status at last scan", so a page read days later doesn't look live. The time of the scan is on the overview.
+- The break-glass guide (Pro) no longer gives a web address for Network and Infrastructure services such as Pi-hole or Traefik, which family shouldn't need to open; apps such as Plex keep theirs.
+- Website: a line under the main buttons says what Pro adds and costs, the menu fits one line on phones ("Free vs Pro" is "Pricing" there), smooth scrolling respects reduced motion, and the support address is a link.
 - Website: the screenshots come right after the introduction, the safety points lead as a plain list instead of eight cards, the screenshot links read their descriptions to screen readers, the Free vs Pro table says "No" instead of a dash, the table fits phones better, and the menu lists Screenshots before Features, in page order.
 
 ### Fixed
