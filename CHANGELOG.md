@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- The overview names each service that is not running and its host, instead of only counting them.
+- Website: the screenshots come right after the introduction, the safety points lead as a plain list instead of eight cards, the screenshot links read their descriptions to screen readers, the Free vs Pro table says "No" instead of a dash, and the table fits phones better.
+
 ### Fixed
 - Proxmox nodes each show their own address (from the cluster status) instead of the address of the node the API was reached through. Unreadable-source messages are one short line.
 
