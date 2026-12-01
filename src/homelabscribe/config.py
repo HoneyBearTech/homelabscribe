@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Literal
 
 import yaml
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 _ENV = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
 
@@ -53,6 +53,16 @@ class NotifyConfig(BaseModel):
     token: str | None = None  # ntfy access token, if the topic needs one
     on: list[Literal["changes", "errors"]] = Field(default_factory=lambda: ["changes", "errors"])
 
+    @model_validator(mode="before")
+    @classmethod
+    def _unquoted_on(cls, data):
+        """YAML 1.1 reads an unquoted `on:` as the boolean True: take that key as `on`."""
+        if isinstance(data, dict) and True in data:
+            if "on" in data:
+                raise ValueError("notify entry has `on` twice (an unquoted `on:` counts as `on`); keep one")
+            data = {("on" if k is True else k): v for k, v in data.items()}
+        return data
+
 
 class ManualServiceConfig(BaseModel):
     """Something the scanners can't see (Pi-hole on a Raspberry Pi, a NAS, a router...)."""
@@ -70,6 +80,7 @@ class ManualServiceConfig(BaseModel):
 class Config(BaseModel):
     output_dir: Path = Path("homelabscribe-docs")
     state_dir: Path = Path(".homelabscribe")
+    html_dir: Path | None = None  # also write a static HTML copy of the pages here (a folder of its own)
     docker_hosts: list[DockerHostConfig] = Field(default_factory=lambda: [DockerHostConfig(name="docker")])
     proxmox: list[ProxmoxConfig] = Field(default_factory=list)
     npm: list[NpmConfig] = Field(default_factory=list)
