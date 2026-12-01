@@ -27,7 +27,7 @@ If nothing loads on any device, the problem is most likely the internet provider
 {{ s.description or "No plain-language description yet." }}
 
 - Runs on: **{{ s.host }}**
-{% if address(s) %}
+{% if address(s) and s.category not in ("Network", "Infrastructure") %}
 - Open it at: {{ address(s) }}
 {% endif %}
 

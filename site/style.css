@@ -1,6 +1,7 @@
 :root{--bg:#0B1626;--panel:#12223A;--panel2:#16294A;--line:#28406A;--text:#DCE6F5;--muted:#9FB6D8;--head:#F5F1E8;--link:#7FB2FF;--amber:#FFB938;--ink:#1b2740}
 *{box-sizing:border-box}
-html{color-scheme:dark;scroll-behavior:smooth}
+html{color-scheme:dark}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,"Avenir Next","Segoe UI",Helvetica,Arial,sans-serif}
 a{color:var(--link)}
 a:focus-visible,.button:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
@@ -20,6 +21,7 @@ h1{font-size:clamp(32px,5.2vw,52px);line-height:1.1;letter-spacing:-1px;margin:0
 .button:hover{filter:brightness(1.08)}
 .button.ghost{background:transparent;color:var(--head);border:1px solid var(--line)}
 .pill{display:inline-block;border:1px solid var(--amber);color:var(--amber);padding:8px 18px;border-radius:99px;font-weight:600}
+.pro-line{margin:0 0 6px}
 .facts,.muted{color:var(--muted)} .facts{font-size:15px}
 section{padding:34px 0}
 h2{font-size:clamp(25px,3.4vw,32px);letter-spacing:-.4px;margin:0 0 18px;color:var(--head)}
@@ -56,4 +58,4 @@ body.sales .sales-off{display:none}
 /* Launch switch: .prelaunch hides what needs the public repo and package; remove the class at launch. */
 body:not(.prelaunch) .prelaunch-only{display:none}
 body.prelaunch .live-only{display:none}
-@media (max-width:560px){figure .shot img{height:340px}body{font-size:16px}.hero{padding-top:24px}th,td{padding:9px 10px}td:nth-child(n+2),thead th:nth-child(n+2){width:1%;white-space:nowrap}}
+@media (max-width:560px){figure .shot img{height:340px}body{font-size:16px}.hero{padding-top:24px}nav{gap:12px}th,td{padding:9px 10px}td:nth-child(n+2),thead th:nth-child(n+2){width:1%;white-space:nowrap}}

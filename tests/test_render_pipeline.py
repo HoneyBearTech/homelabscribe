@@ -40,6 +40,20 @@ def test_overview_names_services_that_are_not_running(tmp_path):
     assert "1 not running ([pbs](services/pbs.md) on pve1)" in index
 
 
+def test_service_status_says_it_is_from_the_last_scan(tmp_path):
+    Renderer(tmp_path).render(_snap())
+    assert "| Status at last scan | running |" in (tmp_path / "services" / "sonarr.md").read_text()
+
+
+def test_break_glass_gives_addresses_for_apps_but_not_network_gear(tmp_path):
+    Renderer(tmp_path, licensing.PRO_FEATURES).render(_snap(), [], None)
+    page = (tmp_path / "break-glass.md").read_text()
+    plex = page.split("### Plex", 1)[1].split("###", 1)[0]
+    pihole = page.split("### Pi-hole", 1)[1].split("###", 1)[0]
+    assert "Open it at:" in plex
+    assert "Open it at:" not in pihole and "Runs on: **nova**" in pihole
+
+
 def test_pro_render_writes_pro_pages(tmp_path):
     Renderer(tmp_path, licensing.PRO_FEATURES).render(_snap(), [], None)
     for name in ("CHANGELOG.md", "break-glass.md", "topology.md"):
