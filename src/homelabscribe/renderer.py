@@ -862,6 +862,7 @@ class Renderer:
                 by_category=sorted(by_cat.items()),
                 pages=pages,
                 running=sum(1 for s in services if s.status == "running"),
+                not_running=[s for s in services if s.status != "running" and s.kind != "manual"],
                 by_hand=sum(1 for s in services if s.kind == "manual"),
             ),
         )

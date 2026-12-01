@@ -34,6 +34,12 @@ def test_free_render_writes_core_pages_only(tmp_path):
     assert not (tmp_path / "break-glass.md").exists()
 
 
+def test_overview_names_services_that_are_not_running(tmp_path):
+    Renderer(tmp_path).render(_snap())
+    index = (tmp_path / "index.md").read_text()
+    assert "1 not running ([pbs](services/pbs.md) on pve1)" in index
+
+
 def test_pro_render_writes_pro_pages(tmp_path):
     Renderer(tmp_path, licensing.PRO_FEATURES).render(_snap(), [], None)
     for name in ("CHANGELOG.md", "break-glass.md", "topology.md"):
@@ -1133,7 +1139,7 @@ def test_duplicate_catalog_names_on_one_host_get_separate_pages(tmp_path):
     pages = sorted(p.name for p in (tmp_path / "services").glob("*.md"))
     assert len(pages) == 2
     index = (tmp_path / "index.md").read_text()
-    linked = re.findall(r"\(services/([^)]+)\)", index)
+    linked = re.findall(r"^\| \[[^]]+\]\(services/([^)]+)\)", index, re.M)
     assert len(linked) == 2 and len(set(linked)) == 2
 
 

@@ -24,9 +24,11 @@ h1{font-size:clamp(32px,5.2vw,52px);line-height:1.1;letter-spacing:-1px;margin:0
 section{padding:34px 0}
 h2{font-size:clamp(25px,3.4vw,32px);letter-spacing:-.4px;margin:0 0 18px;color:var(--head)}
 h3{font-size:18px;margin:0 0 6px;color:var(--head)}
-.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.cards li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-.cards p{margin:0;color:var(--text);font-size:15.5px}
+.claims{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:22px 40px;max-width:60em}
+.claims h3{font-size:20px}
+.claims p{margin:0}
+.also-h{margin:36px 0 4px;font-size:18px}
+.also{margin:0;padding-left:20px;max-width:48em;color:var(--text)} .also li{margin:10px 0}
 .tag{font-size:12px;font-weight:700;color:var(--ink);background:var(--amber);padding:1px 8px;border-radius:99px;vertical-align:middle;margin-left:6px}
 .steps{padding-left:24px;max-width:48em} .steps li{margin:12px 0}
 .code{background:#07101d;border:1px solid var(--line);border-radius:12px;padding:16px 20px;overflow-x:auto;font:15px/1.6 Menlo,"SF Mono",Consolas,monospace;color:#9FE0B8}
@@ -54,4 +56,4 @@ body.sales .sales-off{display:none}
 /* Launch switch: .prelaunch hides what needs the public repo and package; remove the class at launch. */
 body:not(.prelaunch) .prelaunch-only{display:none}
 body.prelaunch .live-only{display:none}
-@media (max-width:560px){figure .shot img{height:340px}body{font-size:16px}.hero{padding-top:24px}th,td{padding:9px 10px}}
+@media (max-width:560px){figure .shot img{height:340px}body{font-size:16px}.hero{padding-top:24px}th,td{padding:9px 10px}td:nth-child(n+2),thead th:nth-child(n+2){width:1%;white-space:nowrap}}

@@ -49,17 +49,37 @@
       <p class="facts">Open source (AGPL-3.0) · Python 3.11+ · Docker image · Obsidian-friendly</p>
     </section>
 
+    <section id="screenshots" aria-labelledby="shots-h">
+      <h2 id="shots-h">See it</h2>
+      <p class="muted">Screenshots of the built-in demo, a made-up lab, rendered from the Markdown HomelabScribe™ writes.</p>
+      <figure>
+        <a class="shot" href="assets/screenshot-overview.png"><img src="assets/screenshot-overview.png" alt="The overview page: hosts and every service grouped by category, with status, address and a plain-English description" width="1056" height="1445" loading="lazy"></a>
+        <figcaption><b>The overview.</b> Every host and service, grouped by category. Click for the full page.</figcaption>
+      </figure>
+      <figure>
+        <a class="shot" href="assets/screenshot-service.png"><img src="assets/screenshot-service.png" alt="A service page for Sonarr showing ports, storage, networks, connections, how to restart it, and a handwritten note kept across runs" width="1056" height="1459" loading="lazy"></a>
+        <figcaption><b>A service page.</b> Ports, storage, dependencies, how to restart it, and your own notes, kept on every run.</figcaption>
+      </figure>
+      <figure>
+        <a class="shot" href="assets/screenshot-break-glass.png"><img src="assets/screenshot-break-glass.png" alt="The break-glass guide: a plain-language page for family with what to do if the internet is down and which services matter most" width="1056" height="955" loading="lazy"></a>
+        <figcaption><b>The break-glass guide</b> (Pro). A plain-English page for family if you're unavailable.</figcaption>
+      </figure>
+    </section>
+
     <section id="features" aria-labelledby="features-h">
       <h2 id="features-h">Built to be safe to point at your whole lab</h2>
-      <ul class="cards">
+      <ul class="claims">
         <li><h3>Read-only</h3><p>It never changes a container, VM or host. Docker access goes through a read-only socket proxy, and Proxmox through an audit-only token.</p></li>
         <li><h3>Private by design</h3><p>Runs on your network. No telemetry, no update checks, no license calls. Pro keys are verified offline.</p></li>
         <li><h3>No secrets on disk</h3><p>Environment variable names are recorded, never their values. Labels that look like credentials are dropped.</p></li>
         <li><h3>Your notes survive</h3><p>Every page ends with a Notes block that is copied forward untouched. Pages for removed services that hold notes are archived, not deleted.</p></li>
-        <li><h3>Plain-English pages</h3><p>It recognizes 60+ common self-hosted apps and describes them in plain language. Add your own with labels or a catalog file.</p></li>
-        <li><h3>Real web addresses</h3><p>It can read Nginx Proxy Manager so each service shows the address you actually use, and lists every route on one page.</p></li>
-        <li><h3>Covers what it can't scan</h3><p>Describe a Pi-hole on a Raspberry Pi, a NAS or a router by hand, and it appears alongside everything else.</p></li>
-        <li><h3>A guide for family <span class="tag">Pro</span></h3><p>A break-glass page in plain language: what to do if the internet is down, which machines to restart, and who to call.</p></li>
+      </ul>
+      <h3 class="also-h">And it writes pages people can use</h3>
+      <ul class="also">
+        <li><b>Plain-English pages.</b> It recognizes 60+ common self-hosted apps and describes them in plain language. Add your own with labels or a catalog file.</li>
+        <li><b>Real web addresses.</b> It can read Nginx Proxy Manager so each service shows the address you actually use, and lists every route on one page.</li>
+        <li><b>Covers what it can't scan.</b> Describe a Pi-hole on a Raspberry Pi, a NAS or a router by hand, and it appears alongside everything else.</li>
+        <li><b>A guide for family</b> <span class="tag">Pro</span> A break-glass page in plain language: what to do if the internet is down, which machines to restart, and who to call.</li>
       </ul>
     </section>
 
@@ -76,23 +96,6 @@ homelabscribe run -c homelabscribe.yaml</code></pre>
       <p class="prelaunch-only note">Install instructions appear here at launch.</p>
     </section>
 
-    <section id="screenshots" aria-labelledby="shots-h">
-      <h2 id="shots-h">See it</h2>
-      <p class="muted">Screenshots of the built-in demo, a made-up lab, rendered from the Markdown HomelabScribe™ writes.</p>
-      <figure>
-        <a class="shot" href="assets/screenshot-overview.png" aria-label="Open the full-size screenshot"><img src="assets/screenshot-overview.png" alt="The overview page: hosts and every service grouped by category, with status, address and a plain-English description" width="1056" height="1445" loading="lazy"></a>
-        <figcaption><b>The overview.</b> Every host and service, grouped by category. Click for the full page.</figcaption>
-      </figure>
-      <figure>
-        <a class="shot" href="assets/screenshot-service.png" aria-label="Open the full-size screenshot"><img src="assets/screenshot-service.png" alt="A service page for Sonarr showing ports, storage, networks, connections, how to restart it, and a handwritten note kept across runs" width="1056" height="1459" loading="lazy"></a>
-        <figcaption><b>A service page.</b> Ports, storage, dependencies, how to restart it, and your own notes, kept on every run.</figcaption>
-      </figure>
-      <figure>
-        <a class="shot" href="assets/screenshot-break-glass.png" aria-label="Open the full-size screenshot"><img src="assets/screenshot-break-glass.png" alt="The break-glass guide: a plain-language page for family with what to do if the internet is down and which services matter most" width="1056" height="955" loading="lazy"></a>
-        <figcaption><b>The break-glass guide</b> (Pro). A plain-English page for family if you're unavailable.</figcaption>
-      </figure>
-    </section>
-
     <section id="pricing" aria-labelledby="pricing-h">
       <h2 id="pricing-h">Free vs Pro</h2>
       <div class="table-wrap">
@@ -100,14 +103,14 @@ homelabscribe run -c homelabscribe.yaml</code></pre>
           <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
           <tbody>
             <tr><th scope="row">Docker hosts</th><td>1</td><td>Unlimited</td></tr>
-            <tr><th scope="row">Proxmox VMs and LXCs</th><td>–</td><td>Yes</td></tr>
+            <tr><th scope="row">Proxmox VMs and LXCs</th><td>No</td><td>Yes</td></tr>
             <tr><th scope="row">Service, host and overview pages</th><td>Yes</td><td>Yes</td></tr>
             <tr><th scope="row">Your notes preserved across runs</th><td>Yes</td><td>Yes</td></tr>
-            <tr><th scope="row">Changelog ("what changed this week")</th><td>–</td><td>Yes</td></tr>
-            <tr><th scope="row">Break-glass guide for family</th><td>–</td><td>Yes</td></tr>
-            <tr><th scope="row">Topology diagram</th><td>–</td><td>Yes</td></tr>
-            <tr><th scope="row">Built-in scheduler</th><td>–</td><td>Yes</td></tr>
-            <tr><th scope="row">Notifications (Discord or ntfy)</th><td>–</td><td>Yes</td></tr>
+            <tr><th scope="row">Changelog ("what changed this week")</th><td>No</td><td>Yes</td></tr>
+            <tr><th scope="row">Break-glass guide for family</th><td>No</td><td>Yes</td></tr>
+            <tr><th scope="row">Topology diagram</th><td>No</td><td>Yes</td></tr>
+            <tr><th scope="row">Built-in scheduler</th><td>No</td><td>Yes</td></tr>
+            <tr><th scope="row">Notifications (Discord or ntfy)</th><td>No</td><td>Yes</td></tr>
           </tbody>
         </table>
       </div>
